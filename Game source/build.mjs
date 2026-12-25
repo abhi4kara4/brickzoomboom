@@ -1,0 +1,21 @@
+// Bundles the game. Output:  dist/index.html (one self-contained file)  and  dist/www/ (the same game, split up, for the iPhone app)
+import esbuild from 'esbuild'; import fs from 'fs'; import path from 'path';
+import * as C from './src/content.js';
+const A = fs.existsSync('pics') ? 'pics/' : 'emoji/node_modules/@lobehub/fluent-emoji-3d/assets/', find = (c) => [c, c + '-fe0f', c + '-fe0f-20e3'].map((x) => A + x + '.webp').find((f) => fs.existsSync(f));
+const codes = new Set(['1f50a', '1f3a4', '1fa99', '1f3e0', '1f3c6', '2b50', '1f3ce', '1f4a5', '1f3d7', '1f697', '1f512', '1f381', '1f446', '1f389', '1f947', '1f948', '1f949', '1f634', '1f680', '1f3a8', '1f4aa', '1f6e9', '1f3f0', '1f682', '1f4d6', '1f5fa', '1f9f1', '1f4dd', '1f4da', '1f451', '1f4a4', '1f3b5', '1f32c', '1f622', '1f620', '1f604', '1f4a8', '1f468']); for (const w in C.WORDS) if (C.WORDS[w][2]) codes.add(C.WORDS[w][2]); for (const l in C.LETTERS) codes.add(C.LETTERS[l][2]); for (const r of C.REWARDS) codes.add(r.pic); for (const s of C.STORIES) codes.add(s.pic); for (const h of ['bix', 'nim', 'lug']) codes.add(h);
+const pics = {}; for (const c of codes) { const f = find(c) || [`gen/pics/${c}.webp`].find((x) => fs.existsSync(x)); if (!f) throw new Error('no picture ' + c); pics[c] = 'data:image/webp;base64,' + fs.readFileSync(f).toString('base64'); }
+const rd = (f, d) => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f)) : d), voice = rd('gen/voice.json', {}), music = rd('gen/music.json', {}), config = rd('config.json', {});
+const font = 'data:font/woff2;base64,' + fs.readFileSync('node_modules/@fontsource/fredoka/files/fredoka-latin-600-normal.woff2').toString('base64');
+const css = (await esbuild.transform(fs.readFileSync('src/style.css', 'utf8').replace('__FONT__', font), { loader: 'css', minify: true, target: 'safari15' })).code;
+const js = (await esbuild.build({ entryPoints: ['src/main.js'], bundle: true, minify: !process.env.DEV, format: 'iife', target: ['safari15', 'chrome100'], write: false, loader: { '.json': 'json' }, legalComments: 'eof', logLevel: 'warning' })).outputFiles[0].text;
+const conf = `// The web address of your privacy policy. It shows as a button in the grown-ups' area once filled in.\nwindow.__CONFIG = { privacyUrl: ${JSON.stringify(config.privacyUrl || '')} };\n`;
+const assets = `window.__PICS=${JSON.stringify(pics)};window.__VOICE=${JSON.stringify(voice)};window.__MUSIC=${JSON.stringify(music)};window.__EAR=${JSON.stringify(rd('gen/ear.json', null))};`;
+const html = fs.readFileSync('src/index.html', 'utf8'), esc = (s) => s.replace(/<\/script/gi, '<\\/script'), put = (h, k, v) => h.split(k).join(v);
+const icon = fs.existsSync('gen/icon-180.png') ? `<link rel="apple-touch-icon" href="data:image/png;base64,${fs.readFileSync('gen/icon-180.png').toString('base64')}">` : '';
+fs.rmSync('dist', { recursive: true, force: true }); fs.mkdirSync('dist/www', { recursive: true });
+fs.writeFileSync('dist/index.html', put(put(put(html, '<!--ICON-->', icon), '/*CSS*/', css), '<!--JS-->', `<script>${conf}${esc(assets)}</script>\n<script>${esc(js)}</script>`));
+fs.writeFileSync('dist/www/index.html', put(put(put(html, '<!--ICON-->', ''), '/*CSS*/', css), '<!--JS-->', '<script src="config.js"></script>\n<script src="assets.js"></script>\n<script src="game.js"></script>')); fs.writeFileSync('dist/www/config.js', conf); fs.writeFileSync('dist/www/assets.js', assets); if (fs.existsSync('LICENSES.txt')) fs.copyFileSync('LICENSES.txt', 'dist/www/licenses.txt'); fs.writeFileSync('dist/www/game.js', js);
+const kb = (f) => Math.round(fs.statSync(f).size / 1024) + ' KB'; console.log('single', kb('dist/index.html'), '| game', kb('dist/www/game.js'), '| assets', kb('dist/www/assets.js'), '| pics', codes.size, 'clips', Object.keys(voice).length, 'music', Object.keys(music).length);
+
+// When this folder sits next to the Xcode project, put the fresh game straight into the app (your privacy address is kept).
+const app = path.join('..', 'BrickZoomBoom', 'Game'); if (fs.existsSync(app)) { for (const f of fs.readdirSync('dist/www')) if (f !== 'config.js' || !fs.existsSync(path.join(app, f))) fs.copyFileSync(path.join('dist/www', f), path.join(app, f)); console.log('copied into the app'); }
