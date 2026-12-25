@@ -8,7 +8,8 @@ What is in this folder:
 
 - `BrickZoomBoom.xcodeproj` opens the app in Xcode
 - `BrickZoomBoom` is the app itself
-- `App Store kit` has the icon, screenshots, listing text and privacy page
+- `App Store kit` has the icon, screenshots and listing text
+- `docs` is the privacy and support page, which GitHub puts online
 - `Game source` is the game's JavaScript, if you want to change it
 
 ## 1. Put it on your iPhone or iPad (free)
@@ -84,7 +85,7 @@ Tip: Guided Access stops him leaving the game by accident. Turn it on in **Setti
 Checked against Apple's own pages on 25 December 2026. Do this once the game works well on your own phone, because Apple's reviewers will try it too.
 
 1. **Join the Apple Developer Program.** Enrol as an individual in the Apple Developer app or at developer.apple.com/programs/enroll. It costs $99 a year. Use the Apple Account you use in Xcode, with two-factor authentication on and your legal name in it, and have a photo ID ready. Your legal name becomes the seller name on the App Store.
-2. **Put the privacy page online.** Open `App Store kit/privacy-and-support.html`, fill in your name, email and the date, and host it (GitHub Pages is free). Then paste its address between the quotes in `BrickZoomBoom/Game/config.js`. Apple wants the link inside the app as well as in the listing.
+2. **Check the privacy page.** It is online at https://abhi4kara4.github.io/brickzoomboom/, and the app links to it from the grown-ups' area. To change it, edit `docs/index.html` and push. GitHub updates the page within a few minutes. The repository has to stay public for this, unless you have a paid GitHub plan.
 3. **Choose your paid team and the real name.** In Signing & Capabilities choose your name **without** "(Personal Team)", and change the bundle identifier to `com.brickzoomboom.app`. The phone treats this as a new app, so it starts from the beginning next to the one you tested.
 4. **Create the app's record.** Sign in at appstoreconnect.apple.com. Under **Business**, accept the agreement and answer the question about being a trader in the EU. Only you can answer that one. Then choose **Apps > + > New App**: iOS, the name from `listing.md`, English (U.S.), the bundle ID `com.brickzoomboom.app`, the SKU `brickzoomboom1` and Full Access. If the bundle ID is not in the list, add it first at developer.apple.com under **Identifiers**.
 5. **Upload the app.** In Xcode pick **Any iOS Device** at the top, then **Product > Archive**. In the window that opens choose **Distribute App > App Store Connect > Distribute**.

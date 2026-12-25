@@ -84,10 +84,11 @@ Both are under Pricing and Availability. Free is simplest. Charging needs Apple'
 Starting with your own country keeps the paperwork small, and you can add more at any time. If the page offers the app for Mac and Apple Vision Pro as well, switch those off: the game was made and tested for touch.
 
 ## Copyright
-2026 YOUR NAME
+2026 Abhijit Karan
 
 ## URLs
-Privacy policy URL and support URL: the address where you host privacy-and-support.html. The same page works for both.
+Privacy policy URL and support URL: https://abhi4kara4.github.io/brickzoomboom/
+The same page works for both.
 
 ## Notes for App Review
 Brick Zoom Boom is a learning game for children who are starting to read and count. No sign-in is needed.
