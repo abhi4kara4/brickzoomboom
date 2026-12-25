@@ -38,7 +38,7 @@ Yellow notices in Xcode are fine. Only red ones stop the app.
 
 With a free account Apple stops the app from opening after 7 days. Connect the phone and press Run again to renew it. His progress is kept as long as you do not delete the app.
 
-If Xcode says the bundle identifier is not available, change it in **Signing & Capabilities** to something of your own, such as `com.yourname.brickzoomboom.dev`.
+If Xcode says the bundle identifier is not available, change it in **Signing & Capabilities** to something of your own, such as `com.yourname.brickzoomboom`.
 
 ## 2. Test it
 
